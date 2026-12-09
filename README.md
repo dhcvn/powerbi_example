@@ -106,3 +106,6 @@ erDiagram
 
 ---
 
+Dashboard page 1: [`/img/page01.png`](./img/page01.png)
+Dashboard page 2: [`/img/page02.png`](./img/page02.png)
+Dashboard page 3: [`/img/page03.png`](./img/page03.png)
