@@ -1,111 +1,38 @@
-# Vietnam Tuberculosis (TB) Situation & Epidemiological Surveillance Dashboard
+# Power BI Dashboard Examples
+
+Thư mục này tổng hợp **2 dự án Power BI Dashboard mẫu** về dữ liệu y tế công cộng và dịch tễ học, được xây dựng theo kiến trúc **Star Schema** kèm file nguồn dữ liệu đã chuẩn hóa (`.xlsx`) và file báo cáo hoàn chỉnh (`.pbix`).
 
 ---
 
-## Executive Summary
+## 1. Vietnam TB Epidemiology Dashboard (`TB_VN_epidemiology/`)
 
-This project delivers an executive **Epidemiological Surveillance Dashboard** analyzing the tuberculosis epidemic in **Viet Nam (ISO3 = VNM, WHO Western Pacific Region)** using official datasets from the **World Health Organization (WHO) Global Tuberculosis Programme** (**2026-08-25** release; provisional monthly notifications **2026-11-10**).
+Dashboard giám sát dịch tễ học bệnh **Lao tại Việt Nam** (3 trang) sử dụng dữ liệu từ **WHO Global Tuberculosis Programme** (ban hành tháng 11/2026).
 
-- **Data Coverage:**
-  - **Burden & Mortality Estimates:** `2000–2025`
-  - **Case Notifications:** `1980–2025` (harmonized across pre-2013, 2013–2024, and 2025+ WHO schemas)
-  - **Age-Sex & Attributable Risk Factors:** `2025` (strictly `risk_factor = "all"` across 7 mutually exclusive age bands + 5 risk factors)
-  - **MDR/RR-TB Burden & TPT Prevention (LTBI):** `2015–2025`
-  - **Treatment Outcomes:** `2012–2024` (DS-TB & TB-HIV through `2024`; MDR/RR-TB through `2023`)
-  - **Provisional Monthly Notifications:** `2020–2026 (Jan–Sep / M09)`
+- **Phạm vi dữ liệu:** Gánh nặng & tử vong (`2000–2025`), thông báo ca bệnh (`1980–2025`), cấu trúc tuổi–giới & yếu tố nguy cơ (`2025`), Lao kháng thuốc MDR/RR-TB & dự phòng TPT (`2015–2025`), kết quả điều trị (`2012–2024`).
+- **Tài liệu & file chính:**
+  - Báo cáo Power BI: [`TB_VN_epidemiology/VNM_TBdashboard.pbix`](./TB_VN_epidemiology/VNM_TBdashboard.pbix)
+  - Dữ liệu Star Schema: [`TB_VN_epidemiology/tb_vietnam_star_schema.xlsx`](./TB_VN_epidemiology/tb_vietnam_star_schema.xlsx)
+  - Chi tiết dự án: [`TB_VN_epidemiology/README.md`](./TB_VN_epidemiology/README.md)
+- **Ảnh xem trước:**
 
-
-## Vietnam TB Star Schema Data Architecture
-
-The semantic model connects to [`/tb_vietnam_star_schema.xlsx`](./tb_vietnam_star_schema.xlsx) (or directly to the raw WHO CSV files in `tb_vnm/data/` via Power Query M) across **9 relational tables**:
-
-```mermaid
-erDiagram
-    Dim_Calendar ||--o{ Fact_TBBurden : "Year (1 to Many)"
-    Dim_Calendar ||--o{ Fact_TBNotifications : "Year (1 to Many)"
-    Dim_Calendar ||--o{ Fact_TBAgeSex : "Year (1 to Many)"
-    Dim_Calendar ||--o{ Fact_TBRiskFactors : "Year (1 to Many)"
-    Dim_Calendar ||--o{ Fact_TBDrugResistance : "Year (1 to Many)"
-    Dim_Calendar ||--o{ Fact_TBPrevention : "Year (1 to Many)"
-    Dim_Calendar ||--o{ Fact_TBOutcomes : "Year (1 to Many)"
-    Dim_Calendar ||--o{ Fact_TBProvisionalNotif : "Year (1 to Many)"
-
-    Dim_Calendar {
-        int Year PK
-        string Decade
-        string Strategic_Period
-        string COVID_Impact
-    }
-
-    Fact_TBBurden {
-        int Year FK
-        int Population
-        float Estimated_Incident_Cases
-        float Incidence_Rate_per_100k
-        float Total_TB_Deaths
-        float Total_Mortality_Rate_100k
-        float TB_HIV_Coinfection_Rate_Pct
-    }
-
-    Fact_TBNotifications {
-        int Year FK
-        float Total_New_and_Relapse_Notifications
-        float New_Pulmonary_LabConf
-        float New_Pulmonary_ClinDx
-        float Extrapulmonary_Total_NewRel
-        float Relapse_Notifications
-        float Rapid_Diagnostics_Tested
-    }
-
-    Fact_TBAgeSex {
-        int Year FK
-        string Age_Group
-        string Gender
-        float Estimated_Cases
-        float Cases_Low_Estimate
-        float Cases_High_Estimate
-    }
-
-    Fact_TBRiskFactors {
-        int Year FK
-        string Risk_Factor
-        float Attributable_Cases
-        float Cases_Low_Estimate
-        float Cases_High_Estimate
-    }
-
-    Fact_TBDrugResistance {
-        int Year FK
-        float MDR_RR_Rate_New_Cases_Pct
-        float MDR_RR_Rate_Retreatment_Pct
-        float Estimated_Incident_MDR_RR_Cases
-    }
-
-    Fact_TBPrevention {
-        int Year FK
-        float Average_Household_Size
-        float Estimated_Household_Contacts
-        float Contacts_Started_on_TPT
-        float Children_0_4_Started_on_TPT
-    }
-
-    Fact_TBOutcomes {
-        int Year FK
-        float DS_TB_Cohort
-        float DS_TB_Success_Rate_Pct
-        float TBHIV_Success_Rate_Pct
-        float MDR_RR_Success_Rate_Pct
-    }
-
-    Fact_TBProvisionalNotif {
-        int Year FK
-        int Month
-        float Provisional_Notifications
-    }
-```
+| Page 1 — Burden & Surveillance | Page 2 — Demographics & Risk | Page 3 — MDR-TB & Outcomes |
+| :---: | :---: | :---: |
+| ![TB Page 1](./TB_VN_epidemiology/img/page01.png) | ![TB Page 2](./TB_VN_epidemiology/img/page02.png) | ![TB Page 3](./TB_VN_epidemiology/img/page03.png) |
 
 ---
 
-Dashboard page 1: [`/img/page01.png`](./img/page01.png)
-Dashboard page 2: [`/img/page02.png`](./img/page02.png)
-Dashboard page 3: [`/img/page03.png`](./img/page03.png)
+## 2. Global Age-Specific Mortality Dashboard (`global_mortality_2010/`)
+
+Dashboard điều hành **1 trang (One-Page Executive Dashboard)** phân tích **tử vong toàn cầu theo nhóm tuổi và giới tính (1970–2010)** tại **187 quốc gia** từ nghiên cứu **IHME Global Burden of Disease Study 2010 (GBD 2010)**.
+
+- **Phạm vi dữ liệu:** `1970, 1980, 1990, 2000, 2010` × `187 quốc gia` × `20 nhóm tuổi` × `Nam/Nữ`.
+- **Điểm nổi bật (2010 vs. 1970):** Tổng số ca tử vong tăng lên `52,64 triệu` do dân số tăng gần gấp đôi, nhưng **tỷ suất tử vong thô (CDR)** giảm mạnh **-34,8%** (từ `1.174,7` xuống `766,0` / 100.000 dân); tỷ trọng tử vong dưới 5 tuổi giảm từ **37,9%** xuống **13,0%**, trong khi nhóm cao tuổi (70+) tăng từ **22,4%** lên **42,8%**.
+- **Tài liệu & file chính:**
+  - Báo cáo Power BI: [`global_mortality_2010/global_mortality_2010.pbix`](./global_mortality_2010/global_mortality_2010.pbix)
+  - Dữ liệu Star Schema: [`global_mortality_2010/global_mortality_star_schema.xlsx`](./global_mortality_2010/global_mortality_star_schema.xlsx)
+  - Dữ liệu gốc CSV: [`global_mortality_2010/IHME_GBD_2010_MORTALITY_AGE_SPECIFIC_BY_COUNTRY_1970_2010.csv`](./global_mortality_2010/IHME_GBD_2010_MORTALITY_AGE_SPECIFIC_BY_COUNTRY_1970_2010.csv)
+- **Ảnh xem trước:**
+
+![Global Mortality Page 1](./global_mortality_2010/img/page1.png)
+
+---
